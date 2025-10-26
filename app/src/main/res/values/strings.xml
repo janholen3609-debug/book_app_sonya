@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">book_app</string>
+    <string name="true_button">TRUE</string>
+    <string name="false_button">FALSE</string>
+    <string name="question_text">How are you?</string>
+    <string name="correct_answer">Correct answer</string>
+    <string name="incorrect_answer">Incorrect answer</string>
+    <string name="next_button">Next</string>
+    <string name="prev_button">Prev</string>
+    <string name="questtion_text1">2+2=4</string>
+    <string name="questtion_text2">2+2=5</string>
+    <string name="questtion_text3">2*7=14</string>
+    <string name="questtion_text4">9*8=71</string>
+    <string name="questtion_text5">7*7=49</string>
+    <string name="questtion_text6">8*3=23</string>
+    <string name="questtion_text7">8*4=32</string>
+</resources>

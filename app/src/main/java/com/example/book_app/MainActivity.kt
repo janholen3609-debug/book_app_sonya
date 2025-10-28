@@ -7,18 +7,7 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModelProvider
-import com.example.book_app.ui.theme.Book_appTheme
 
 private const val TAG = "MainActivity"
 private const val KEY_INDEX = "index"
@@ -27,9 +16,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var trueButton : Button
     private lateinit var falseButton: Button
     private lateinit var nextButton: Button
+    private lateinit var newButton : Button
     private lateinit var prevButton: Button
     private lateinit var textView: TextView
-    private var right_answers = 0
+    private var rightAnswers = 0
     private var count = 0
 
     private val bookAppViewModel: BookAppViewModel by
@@ -41,10 +31,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "OnCreate(Bundle) called")
         setContentView(R.layout.activity_main)
+        val currentIndex = savedInstanceState?.getInt(KEY_INDEX, 0) ?: 0
+        bookAppViewModel.currentIndex = currentIndex
 
         trueButton = findViewById(R.id.true_button)
         falseButton = findViewById(R.id.false_button)
         nextButton = findViewById(R.id.next_button)
+        newButton = findViewById(R.id.next_button)
         textView = findViewById(R.id.question_text)
         prevButton = findViewById(R.id.buttonPrev)
 
@@ -84,6 +77,12 @@ class MainActivity : ComponentActivity() {
             updateQuestion()
         }
     }
+    override fun onSaveInstanceState(outState : Bundle){
+        super.onSaveInstanceState(outState)
+        Log.i(TAG, "onSaveInstanceState")
+        outState.putInt(KEY_INDEX, bookAppViewModel.currentIndex)
+    }
+
     override fun onStart() {
         super.onStart()
         Log.d(TAG, "onStart() called")
@@ -123,7 +122,7 @@ class MainActivity : ComponentActivity() {
                 R.string.correct_answer,
                 Toast.LENGTH_SHORT
             ).show()
-            right_answers += 1
+            rightAnswers += 1
             count += 1
         }
         else {

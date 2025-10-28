@@ -21,6 +21,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.book_app.ui.theme.Book_appTheme
 
 private const val TAG = "MainActivity"
+private const val KEY_INDEX = "index"
 
 class MainActivity : ComponentActivity() {
     private lateinit var trueButton : Button

@@ -1,9 +1,6 @@
 package com.example.book_app
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
-
-private const val TAG = "BookAppViewModel"
 
 class BookAppViewModel : ViewModel() {
 
